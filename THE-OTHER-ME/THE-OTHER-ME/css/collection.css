@@ -1,0 +1,345 @@
+/* The opening only lasts while its artwork resolves. */
+
+#loader .breathing-ring {
+  border: 0;
+  width: min(43vh,345px);
+  aspect-ratio: 144/135;
+  top: 44%;
+  background: url("../assets/collection/orbit.webp") center/contain no-repeat;
+  opacity: .65;
+}
+
+#loader .intro-stage {
+  gap: clamp(22px,4vh,46px);
+}
+
+#loader .intro-title strong {
+  max-width: 22ch;
+  margin: .35em auto 0;
+  font-size: clamp(24px,3.2vw,50px);
+}
+
+#magazine .pc-top {
+  justify-content: flex-end;
+  min-height: 45px;
+}
+
+#magazine .pc-top span {
+  margin: 0;
+}
+
+.journey-map {
+  overflow: visible;
+  background: linear-gradient(165deg,#392c3e,#2e2534);
+  padding-block: clamp(58px,8vw,112px);
+}
+
+.journey-map h2 {
+  max-width: 1200px;
+  margin: 0 auto;
+  font: italic clamp(34px,4.4vw,70px)/1.28 var(--serif);
+  letter-spacing: -.045em;
+}
+
+.route-list {
+  display: grid;
+  grid-template-columns: repeat(7,minmax(0,1fr));
+  position: relative;
+  max-width: 1320px;
+  margin: 2.2rem auto 0;
+  padding: 0;
+  list-style: none;
+  isolation: isolate;
+}
+
+.route-list::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 7.14%;
+  right: 7.14%;
+  height: 1px;
+  background: #c6a794;
+  opacity: .65;
+}
+
+.route-list li {
+  position: relative;
+  min-width: 0;
+}
+
+.route-stop {
+  position: relative;
+  display: block;
+  height: clamp(350px,28vw,410px);
+  text-decoration: none;
+  color: var(--paper);
+  border-radius: 3px;
+}
+
+.route-marker {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  background: #322838;
+  border: 2px solid #d6baa2;
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+}
+
+.route-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(50% + 20px);
+}
+
+.route-card::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: 1px;
+  height: 12px;
+  background: #c3a58f;
+}
+
+.route-card img {
+  width: clamp(75px,7.3vw,116px);
+  height: clamp(73px,7vw,105px);
+  object-fit: contain;
+  transition: transform .27s ease;
+}
+
+.route-type {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+}
+
+.route-type small {
+  font-size: 10px;
+  letter-spacing: .09em;
+  color: #c9b29c;
+}
+
+.route-type b {
+  font: italic clamp(15px,1.35vw,22px)/1.3 var(--serif);
+  white-space: nowrap;
+}
+
+.route-list li:nth-child(even) .route-card {
+  bottom: auto;
+  top: calc(50% + 20px);
+  flex-direction: column-reverse;
+}
+
+.route-list li:nth-child(even) .route-card::after {
+  bottom: auto;
+  top: -14px;
+}
+
+.route-stop:is(:hover,:focus-visible) .route-card img {
+  transform: translateY(-3px) rotate(-4deg);
+}
+
+.route-stop:is(:hover,:focus-visible,[data-visited]) .route-marker {
+  background: var(--mint);
+  border-color: var(--mint);
+}
+
+/* Three frame types correspond to three subjects: glass, stationery and a window. */
+
+.archive-frame {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: none;
+  isolation: isolate;
+}
+
+.archive-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.archive-frame .framed-subject {
+  object-fit: cover;
+  mask: var(--aperture) center/100% 100% no-repeat;
+  -webkit-mask: var(--aperture) center/100% 100% no-repeat;
+}
+
+.archive-frame .frame-ornament {
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.archive-frame.oval {
+  aspect-ratio: 498/590;
+  --aperture: url("../assets/collection/oval-aperture.png");
+}
+
+.archive-frame.arch {
+  aspect-ratio: 419/594;
+  --aperture: url("../assets/collection/arch-aperture.png");
+}
+
+.archive-frame.letter-frame {
+  aspect-ratio: 512/379;
+  --aperture: url("../assets/collection/letter-aperture.png");
+}
+
+.mirror-art,.letter-photo {
+  background: transparent;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.letter-photo::before {
+  display: none;
+}
+
+.mirror-art .framed-subject {
+  object-position: center 40%;
+}
+
+.mirror-layout .mirror-art {
+  max-width: 440px;
+  justify-self: center;
+  width: 100%;
+}
+
+.window-ending {
+  max-width: 500px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.two-selves {
+  float: right;
+  width: clamp(120px,18vw,230px);
+  margin: 0 0 2rem 2.5rem;
+}
+
+.two-selves img,.two-voices>img,.origin-notes>img,.memory-caption>img,.passage-title img {
+  height: auto;
+}
+
+.two-voices>img {
+  width: 86px;
+  margin-bottom: 1.3rem;
+}
+
+.origin-notes>img {
+  width: clamp(125px,21vw,255px);
+  margin: 0 0 1.65rem;
+}
+
+.memory-caption>img {
+  width: 72px;
+  margin-top: 1.2rem;
+}
+
+.passage-title img {
+  display: block;
+  width: 96px;
+  margin-top: 1.5rem;
+}
+
+.conversation-photo {
+  margin: 1.25rem 0;
+  width: 100%;
+}
+
+.conversation-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.8;
+  object-fit: cover;
+  object-position: 50% 40%;
+  border-radius: 2px;
+}
+
+@media (max-width:920px) {
+  .route-list {
+    grid-template-columns: 1fr;
+    max-width: 610px;
+    gap: 0;
+    margin-top: 2rem;
+  }
+  .route-list::before {
+    top: 45px;
+    bottom: 45px;
+    left: 15px;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+  .route-stop {
+    height: 90px;
+    display: flex;
+    align-items: center;
+    padding-left: 54px;
+  }
+  .route-marker {
+    left: 15px;
+  }
+  .route-card,.route-list li:nth-child(even) .route-card {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: clamp(16px,4vw,42px);
+  }
+  .route-card::after,.route-list li:nth-child(even) .route-card::after {
+    top: 50%;
+    left: 21px;
+    width: 22px;
+    height: 1px;
+  }
+  .route-card img {
+    width: 68px;
+    height: 65px;
+  }
+  .route-type {
+    gap: 12px;
+  }
+  .route-type b {
+    font-size: 22px;
+  }
+}
+
+@media (max-width:760px) {
+  .two-selves {
+    width: 94px;
+    margin: 0 0 12px 15px;
+  }
+  .window-ending,.mirror-layout .mirror-art {
+    max-width: 355px;
+  }
+  .letter-photo {
+    max-width: 420px;
+  }
+  .passage-title img {
+    width: 58px;
+    margin-top: .75rem;
+  }
+}
